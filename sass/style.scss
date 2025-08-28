@@ -1,0 +1,2690 @@
+// 変数 定義を全て上に移動
+@use "sass:map";
+$breakpoints:(sp:"screen and (max-width: 767px)",
+   pc:"screen and (min-width:768px)",
+);
+$font-family-ja: "Noto Sans JP",
+sans-serif;
+$font-family-en: "Montserrat",
+sans-serif;
+$width-inner:1140px;
+$color-gradation:linear-gradient(180deg, #f8b819 0%, #f0d320 100%);
+
+
+$font-size-base: 16px;
+$line-height-base: 1.7;
+$color-base: #111;
+$background-base: #fafafa;
+$color-gradation: linear-gradient(180deg, #f8b819 0%, #f0d320 100%);
+
+body {
+   font-family: $font-family-ja;
+}
+
+
+
+
+
+
+
+@mixin mq($key: pc) {
+   @media #{map.get($breakpoints,$key)} {
+      @content;
+   }
+}
+
+.test {
+   background: #333;
+
+   @include mq(pc) {
+      background: #111;
+   }
+}
+
+
+.hidden-sp {
+   @include mq(sp) {
+      display: none;
+   }
+}
+
+.hidden-pc {
+   @include mq(pc) {
+      display: none;
+   }
+
+}
+
+.inline-block {
+   display: inline-block;
+   // 親の要素を継承・（font-weight: 700;）
+   font-weight: inherit;
+
+}
+
+
+
+// コンテナの共通化
+.inner {
+   padding-left: 15px;
+   padding-right: 15px;
+
+   @include mq(pc) {
+      // headerと同じ設定/左右の余白30px・$width-inner:1140px;で定義で幅を固定して広がらないように！
+      padding-left: 30px;
+      padding-right: 30px;
+      max-width: calc($width-inner + 30px * 2);
+      margin-left: auto;
+      margin-right: auto;
+   }
+}
+
+// 見出しの共通項目書き換え.headingがコンパイルされないので！
+// .heading width:100% 追記・bodyの中の変数をfont-family: $font-family-ja;以外全て外に出したらコンパイルされました！
+
+.heading {
+   width: 100%;
+   text-align: center;
+   font-family: $font-family-en;
+
+}
+
+
+
+.heading__en {
+   font-size: 38px;
+   font-weight: 700;
+   line-height: 100%;
+   letter-spacing: 3.8px;
+   //   display: inline-block;
+
+   @include mq(pc) {
+      font-size: 50px;
+      letter-spacing: 5px;
+   }
+}
+
+.heading__ja {
+   font-size: 14px;
+   font-weight: 400;
+   line-height: 100%;
+   letter-spacing: 1.12px;
+   margin-top: 14px;
+   //   display: inline-block;
+
+   @include mq(pc) {
+      font-size: 16px;
+      letter-spacing: 1.28px;
+   }
+}
+
+// buttonの共通項目
+.button {
+   font-weight: 700;
+   letter-spacing: 0.48px;
+   display: inline-block;
+   padding: calc(10px - 2px) calc(30px - 2px);
+   // border: -2px 
+   border-radius: 60px;
+   border: 2px solid #111;
+   background: #FFF;
+   font-size: 16px;
+   line-height: 1.7;
+   color: $color-base;
+   min-width: 150px;
+   // 共通項目参考
+
+   text-align: center;
+   transition: background-color 0.3s, color 0.3s;
+
+   &:hover {
+      background-color: #FABE00;
+   }
+
+   // アプリをダウンロードにclassを追加背景と文字の色違い
+   &--type2 {
+      background: #000;
+      color: #fff;
+
+      &:hover {
+         background-color: #fff;
+         color: #111;
+      }
+   }
+
+
+
+
+}
+
+
+
+.header__inner {
+   display: flex;
+   justify-content: space-between;
+   padding: 22px 15px;
+   // padding: 22px 30px;にしても15pxのまま！
+
+   @include mq(pc) {
+      // width: 100%; // ←これを追加
+      padding-left: 30px;
+      padding-right: 30px;
+      padding-bottom: 21px;
+      // max-width:$width-inner;
+      // max-width:$width-inner;←ここが効いてなかった理由
+      max-width: calc($width-inner + 30px * 2);
+      margin-left: auto;
+      margin-right: auto;
+   }
+
+
+}
+
+.header__logo {
+   a {
+      img {
+         width: 100px;
+
+
+      }
+   }
+
+}
+
+.header__nav {
+   display: none;
+
+   @include mq(pc) {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+
+   }
+
+}
+
+.header__link {
+   font-weight: 700;
+   letter-spacing: 0.48px;
+   transition: color 0.3s;
+
+   &:hover {
+      color: #F5810E;
+
+   }
+
+}
+
+.header__button {
+   // 共通項目buttonで定義したのでコメントアウト
+   // font-weight: 700;
+   // letter-spacing: 0.48px;
+   // display: inline-block;
+   // padding: calc(10px - 2px) calc(30px - 2px);
+   // // border: -2px 
+   // border-radius: 60px;
+   // border: 2px solid #11;
+   // background: #FF;
+
+}
+
+.header__open {
+   @include mq(pc) {
+      display: none;
+   }
+
+
+}
+
+.drawer-icon {
+   width: 36px;
+   height: 21px;
+   position: relative;
+   // .drawer-contentより上に表示
+   z-index: 51;
+
+
+   &.is-checked {
+      .drawer-icon__bar {
+         &:nth-of-type(1) {
+            // height: 21px;なので真ん中の10pxで揃える
+            top: 10px;
+            transform: rotate(30deg);
+
+         }
+
+         &:nth-of-type(2) {
+            display: none;
+         }
+
+         &:nth-of-type(3) {
+            top: 10px;
+            transform: rotate(-30deg);
+
+         }
+
+      }
+
+   }
+}
+
+.drawer-icon__bar {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 36px;
+   height: 3px;
+
+   border-radius: 6px;
+   background: #111;
+   transition: transform 0.3s linear, top 0.3s linear;
+
+   // .drawer-icon__bar {の中に&:nth-of-type〜以下をネストしたことでstyle.cssに正常にコンパイル成功した}
+   &:nth-of-type(1) {
+      top: 0;
+   }
+
+   &:nth-of-type(2) {
+      top: 9px;
+   }
+
+   &:nth-of-type(3) {
+      top: 18px;
+   }
+
+}
+
+
+.drawer-content {
+   width: 320px;
+   height: 100%;
+   top: 0;
+   right: 0;
+   position: fixed;
+   background: #F7BA1A;
+   z-index: 50;
+   padding: 86px 40px 40px;
+   // 右側による（画面の外に隠れる）
+   transform: translateX(100%);
+
+   &.is-checked {
+      transform: translateX(0);
+
+   }
+
+}
+
+.drawer-content__menu {}
+
+.drawer-content__link {
+   display: block;
+   padding-top: 14px;
+   padding-bottom: 14px;
+   text-align: right;
+   font-size: 16px;
+   font-weight: 700;
+   line-height: 170%;
+   /* 27.2px */
+   letter-spacing: 0.48px;
+}
+
+.drawer-content__button {
+   margin-top: 14px;
+   text-align: right
+}
+
+.button {}
+
+
+
+.mv {
+
+   border-radius: 20px;
+   min-width: calc(100% - 15px * 2);
+   margin-right: auto;
+   margin-left: auto;
+   background: $color-gradation;
+
+   @include mq(pc) {
+      border-radius: 30px;
+      min-width: calc(100% - 30px * 2);
+
+
+   }
+
+}
+
+.mv__inner {
+   padding: 50px 20px 255px;
+   //  .mv__imageの親の要素なのでrelativeにする
+   position: relative;
+
+   @include mq(pc) {
+      padding-top: 110px;
+      padding-bottom: 109px;
+      max-width: 1040px;
+      padding-left: 30px;
+      padding-right: 30px;
+      // max-width:$width-inner;
+      // max-width:$width-inner;←ここが効いてなかった理由
+      max-width: calc(1040px + 30px * 2);
+      margin-left: auto;
+      margin-right: auto;
+
+
+   }
+
+
+}
+
+.mv__content {}
+
+.mv__lead1,
+.mv__lead2 {
+   color: #111;
+   font-feature-settings: "palt"on;
+   font-size: 22px;
+   font-weight: 700;
+   line-height: 1;
+   /* 22px */
+   letter-spacing: 2.2px;
+   border-radius: 5px;
+   background: #FFF;
+   padding: 10px;
+   display: block;
+   width: fit-content;
+   // 文字のサイズに合わせて幅が決まる/fit-content
+   margin-left: auto;
+   margin-right: auto;
+
+   @include mq(pc) {
+      margin-left: 0;
+      margin-right: 0;
+      font-size: 38px;
+      letter-spacing: 3.8px;
+      padding: 12px 16px;
+      border-radius: 5px;
+
+
+
+
+   }
+
+
+}
+
+.mv__lead2 {
+   margin-top: 8px;
+
+   @include mq(pc) {
+      margin-top: 14px;
+   }
+
+}
+
+.mv__description {
+
+   text-align: center;
+   font-weight: 700;
+   line-height: 170%;
+   /* 27.2px */
+   letter-spacing: 0.48px;
+   margin-top: 26px;
+
+   @include mq(pc) {
+      text-align: left;
+      font-size: 18px;
+      letter-spacing: 0.54px;
+      margin-top: 20px;
+
+   }
+
+}
+
+.mv__button {
+   margin-top: 22px;
+   text-align: center;
+
+   @include mq(pc) {
+      text-align: left;
+      margin-top: 30px;
+
+   }
+
+   a {
+      color: #FFF;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 170%;
+      /* 27.2px */
+      letter-spacing: 0.48px;
+      display: inline-block;
+      padding: calc(10px - 2px) calc(30px - 2px);
+      border-radius: 60px;
+      border: 2px solid #FFF;
+      background: #111;
+
+   }
+
+}
+
+.mv__image {
+   //  .mv__innerの子の様子なので
+   position: absolute;
+   right: 0;
+   bottom: -108px;
+   width: 100%;
+   text-align: center;
+
+   @include mq(pc) {
+      text-align: right;
+      // text-align: leftをright;変更したr理由；幅を縮めると左に寄る
+      // .mv__image：600pxの幅固定1040pxの親の要素の％で大きさ変わる！
+      // padding左右30pxの分1100pxの方がベター
+      width: calc(600px / 1040px * 100%);
+      // width: calc(600px / 1100px * 100%);
+
+
+      bottom: -88px;
+
+   }
+
+   img {
+      width: 345px;
+
+      @include mq(pc) {
+         width: 600px;
+      }
+   }
+
+
+}
+
+.case {
+   margin-top: 108px;
+   padding-top: 60px;
+   padding-bottom: 60px;
+
+   @include mq(pc) {
+      margin-top: 88px;
+      padding-top: 70px;
+      padding-bottom: 50px;
+   }
+
+
+}
+
+.case__inner {
+
+   padding-left: 40px;
+   padding-right: 40px;
+
+   @include mq(pc) {
+      max-width: calc(920px + 40px * 2);
+      //  padding-left: auto;にしていたので中央に寄らなかった！
+      // padding-right: auto;
+      margin-left: auto;
+      margin-right: auto;
+
+   }
+}
+
+.case__title {
+
+   font-size: 18px;
+   font-weight: 700;
+   line-height: 1;
+   /* 18px */
+   letter-spacing: 1.8px;
+   text-align: center;
+
+   @include mq(pc) {
+      font-size: 20px;
+      /* 20px */
+      letter-spacing: 2px;
+
+   }
+
+}
+
+.case__items {
+   margin-top: 30px;
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   // 2列に分けて、各列は均等な幅（1frずつ）*
+   gap: 22px 15px;
+   // 縦、横の幅
+
+   @include mq(pc) {
+      margin-top: 54px;
+
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px 40px;
+   }
+
+
+}
+
+.case__item {
+
+   text-align: center;
+
+   img {}
+}
+
+
+
+.news {
+   padding-top: 60px;
+   padding-bottom: 60px;
+
+
+
+
+}
+
+// .news__inner {
+//    padding-left: 15px;
+//    padding-right: 15px;
+
+//    @include mq(pc) {
+//       // headerと同じ設定/左右の余白30px・$width-inner:1140px;で定義で幅を固定して広がらないように！
+//       padding-left: 30px;
+//       padding-right: 30px;
+//       max-width: calc($width-inner + 30px * 2);
+//       margin-left: auto;
+//       margin-right: auto;
+//    }
+// }
+
+.news__card {
+   border-radius: 20px;
+   background: #FFF;
+   box-shadow: 0px 9px 30px 0px #F4F4F4;
+   padding: 40px 12px;
+
+   @include mq(pc) {
+      border-radius: 30px;
+      padding-top: 40px;
+      padding-bottom: 34px;
+      padding-left: calc(105px / 1140px * 100%);
+      padding-right: calc(105px / 1140px * 100%);
+
+   }
+}
+
+
+
+.news__title {
+
+
+   font-family: $font-family-en;
+   font-size: 38px;
+   font-weight: 700;
+   line-height: 1;
+   /* 38px */
+   letter-spacing: 3.8px;
+   text-align: center;
+
+   @include mq(pc) {
+      font-size: 50px;
+      /* 48px */
+      letter-spacing: 5px;
+      text-align: left;
+
+   }
+}
+
+.news__lists {
+   margin-top: 40px;
+
+
+}
+
+.news__list {
+
+   // 2番目以降の要素に対して、上に1pxの線を引く
+   &:nth-child(n + 2) {
+      position: relative;
+
+      &::before {
+         content: "";
+         position: absolute;
+         width: 100%;
+         height: 1px;
+         top: 0;
+         left: 0;
+         background: #E3E3E3;
+      }
+
+   }
+}
+
+.news__link {
+   text-align: right;
+   margin-top: 22px;
+
+   a {
+      font-weight: 700;
+      line-height: 100%;
+      display: inline-block;
+      border-bottom: 2px solid currentColor;
+      padding-bottom: calc(10px - 2px);
+      vertical-align: top;
+      // vertical-align: top;なくても問題ない
+      transition: color 0.3s;
+
+      &:hover {
+         color: #FABE00;
+      }
+   }
+
+}
+
+.news-link {
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+   padding-top: 10px;
+   padding-bottom: 10px;
+   transition: background-color 0.3s;
+
+   @include mq(pc) {
+      // 縦並びの表示を横1列に！
+      flex-direction: row;
+      padding-top: 12px;
+      padding-bottom: 12px;
+      gap: 0px;
+   }
+
+   &:hover {
+      background-color: #fff9e5;
+   }
+
+}
+
+.news-link__meta {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+
+   @include mq(pc) {
+      width: 247px;
+      flex-shrink: 0;
+      // 上記2列：247pxより小さくしないでください！
+      gap: 14px;
+
+   }
+
+}
+
+.news-link__date {
+   color: #333;
+   white-space: nowrap;
+   // 改行しないでください！
+
+
+   @include mq(pc) {
+      width: 119px;
+   }
+}
+
+.news-link__label {
+   color: #FFF;
+   font-size: 11px;
+   font-weight: 700;
+   line-height: 170%;
+   /* 18.7px */
+   padding: 2px 10px;
+   border-radius: 2px;
+   background: #E4780C;
+   min-width: 63px;
+   // 最小の幅を定義
+   text-align: center;
+
+   &.is-news {
+      background: #E4780C;
+
+   }
+
+   &.is-column {
+      background: #ECB815;
+   }
+
+   &.is-event {
+      background: #389B47;
+
+   }
+
+
+}
+
+
+
+.news-link__title {}
+
+
+.about {
+   padding-top: 60px;
+   padding-bottom: 60px;
+   overflow: hidden;
+
+   @include mq(pc) {
+      padding-top: 50px;
+      padding-bottom: 100px;
+
+   }
+
+
+}
+
+.about__inner {}
+
+.about__title {
+   text-align: center;
+
+   img {
+      width: 180px;
+
+      @include mq(pc) {
+         width: 230px;
+      }
+   }
+}
+
+.about__content {
+   margin-top: 150px;
+   padding-top: 288px;
+   padding-bottom: 105px;
+   position: relative;
+   text-align: center;
+
+   @include mq(pc) {
+      margin-top: 170px;
+      padding-top: 284px;
+      padding-bottom: 100px;
+   }
+
+   &::before {
+      content: "";
+      width: 1100px;
+      height: 1100px;
+      border-radius: 50%;
+      background: $color-gradation;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      // left: 50%; そこから50％戻すので中央配置
+      z-index: -1;
+      // ※補足状具中央に揃えたい時は下記表示
+      // top: 50%;
+      // transform: translateY(-50%);
+
+
+      @include mq(pc) {
+         width: 800px;
+         height: 800px;
+      }
+   }
+
+}
+
+.about__image {
+   position: absolute;
+   text-align: center;
+   top: -110px;
+   left: 0;
+   width: 100%;
+
+   @include mq(pc) {
+      top: -126px;
+   }
+
+
+   img {
+      width: 320px;
+
+      @include mq(pc) {
+         width: 330px;
+      }
+
+   }
+
+}
+
+.about__text {
+   font-weight: 700;
+   line-height: 2.3;
+
+
+}
+
+.about__pop {
+   margin-top: 42px;
+   font-weight: 700;
+   line-height: 100%;
+   /* 16px */
+   letter-spacing: 1.28px;
+
+   @include mq(pc) {
+      margin-top: 42px;
+
+   }
+
+}
+
+.about__button {
+   margin-top: 12px;
+
+   @include mq(pc) {
+      margin-top: 15px;
+   }
+
+   .button {
+      // 上記buttonクラスで定義したのでコメントアウト
+      // font-weight: 700;
+      // letter-spacing: 0.48px;
+      // display: inline-block;
+      // padding: calc(10px - 2px) calc(30px - 2px);
+      // // border: -2px 
+      // border-radius: 60px;
+      // border: 2px solid #1
+      // background: #FF;
+      // font-size: 16px;
+      // line-height: 1.7;
+
+   }
+
+}
+
+.movie {
+   padding-top: 60px;
+   padding-bottom: 60px;
+   background: url(../img/section-bg.jpg) repeat top left / 529px auto;
+
+   @include mq(pc) {
+      padding-top: 100px;
+      padding-bottom: 100px;
+   }
+}
+
+.movie__inner {
+   padding-left: 15px;
+   padding-right: 15px;
+
+}
+
+// .movie__title {
+//    text-align: center;
+// }
+
+// .movie__title-en {
+//    font-family: $font-family-en;
+//    font-size: 38px;
+//    font-weight: 700;
+//    line-height: 100%;
+//    /* 38px */
+//    letter-spacing: 3.8px;
+//    // text-align: center;
+
+//    @include mq(pc) {
+//       font-size: 50px;
+//       letter-spacing: 5px;
+
+//    }
+// }
+
+// .movie__title-ja {
+//    font-family: $font-family-en;
+//    // text-align: center;
+//    font-size: 14px;
+//    font-weight: 400;
+//    line-height: 100%;
+//    /* 14px */
+//    letter-spacing: 1.12px;
+//    margin-top: 14px;
+
+//    @include mq(pc) {
+//       font-size: 16px;
+//       font-style: normal;
+//       letter-spacing: 1.28px;
+//    }
+
+// }
+
+.movie__iframe {
+   margin-top: 32px;
+   text-align: center;
+
+   @include mq(pc) {
+
+      margin-top: 56px;
+      // text-align: center;
+   }
+
+
+   iframe {
+      width: 345px;
+      max-width: 100%;
+      // ⇧ここポイント345px;よりも小さくなった時も100％で担保
+      height: auto;
+      aspect-ratio: 345/194;
+
+
+
+      @include mq(pc) {
+         width: 640px;
+         aspect-ratio: 645/360;
+      }
+   }
+}
+
+.how-to-use {
+   padding-top: 60px;
+   padding-bottom: 60px;
+
+   @include mq(pc) {
+      padding-top: 100px;
+      padding-bottom: 100px;
+   }
+
+}
+
+.how-to-use__inner {}
+
+.how-to-use__title {}
+
+
+.how-to-use__boxes {
+   margin-top: 104px;
+   display: flex;
+   flex-direction: column;
+   gap: 112px;
+   // box間の余白
+   margin-bottom: 40px;
+   // 下のimgと間隔がかぶっていたので追記
+
+   @include mq(pc) {
+      margin-top: 89px;
+      // box間の上下の余白
+      gap: 75px;
+
+
+   }
+
+
+}
+
+.how-to-use__box {
+   border-radius: 30px;
+   background: #FFFBF0;
+   padding: 54px 40px 48px;
+   margin-bottom: 40px;
+   // box間の余白でさらに追記
+
+   @include mq(pc) {
+
+      padding: 44px 10px 56px;
+      // 形が崩れるので948pxより小さくなった時に左右のboxないの余白を10pxに調整
+      border-radius: 40px;
+   }
+
+
+}
+
+.how-to-use__box-title {
+   text-align: center;
+   font-size: 18px;
+   font-weight: 700;
+   letter-spacing: 1.8px;
+   position: relative;
+
+   @include mq(pc) {
+      font-size: 22px;
+      letter-spacing: 2.2px;
+      //   画像＋余白10pxを追加
+      padding-right: 95px;
+      width: fit-content;
+      //   文字のサイズに合わせて幅が決まる
+      margin-left: auto;
+      margin-right: auto;
+      // 中央寄せ
+
+   }
+
+
+   img {
+      width: 85px;
+      position: absolute;
+      // 左からright: 50%;・左右中央に50％の配置
+      right: 50%;
+      transform: translateX(50%);
+      bottom: calc(100% + 16px);
+      // 親要素relative100%のタイトルの下から16px 子要素absoluteの位置に配置
+
+      @include mq(pc) {
+         right: 0;
+         transform: translateX(0);
+         bottom: 0;
+      }
+   }
+
+   .is-type2 & {
+
+      // 画像を左寄せ
+      @include mq(pc) {
+         padding-right: 0;
+         padding-left: 95px;
+
+         img {
+            right: auto;
+            left: 0;
+         }
+      }
+   }
+
+
+}
+
+.how-to-use__steps {
+   margin-top: 20px;
+   display: flex;
+   flex-direction: column;
+   gap: 20px;
+
+   @include mq(pc) {
+      // 形が崩れるので最大サイズを定義して中央寄せ3行追記・948pxより小さくなった時に左右余白10px
+      max-width: 948px;
+      margin-left: auto;
+      margin-right: auto;
+      flex-direction: row;
+      // 縦並びを横並びに変更
+      gap: 24px;
+
+   }
+
+}
+
+.how-to-use__step {
+   @include mq(pc) {
+      // width: calc(33.3% - 24px * 2/3);
+      // 24pxの余白を2つ用意して3つで均等にわる・下記flex-boxで均等に配置するときはflex: 1;を使用
+      flex: 1;
+
+   }
+}
+
+.step-box {
+   padding-top: 45px;
+   position: relative;
+   // こちらを起点に
+
+}
+
+.step-box__head {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-direction: column;
+   width: 90px;
+   height: 90px;
+   border-radius: 50%;
+   border: 3px solid #111;
+   background: #F5810E;
+   position: absolute;
+   top: 0;
+   left: 50%;
+   transform: translateX(-50%);
+
+   .is-type2 & {
+      background-color: #FABE00;
+
+   }
+}
+
+.step-box__head-text {
+   font-family: $font-family-en;
+   font-size: 13px;
+   font-weight: 700;
+   line-height: 100%;
+   /* 13px */
+   letter-spacing: 1.3px;
+
+}
+
+.step-box__head-number {
+   color: #FFF;
+   font-family: $font-family-en;
+   font-size: 34px;
+   font-weight: 700;
+   line-height: 100%;
+   /* 34px */
+   letter-spacing: 3.4px;
+   margin-top: 3px;
+
+}
+
+.step-box__body {
+   border-radius: 30px;
+   border: 3px solid #111;
+   background: #FFF;
+   overflow: hidden;
+   // 角丸が途切れる時はoverflow:hidden 下部追記
+   padding: calc(50px - 3px) 10px calc(26px - 3px);
+   // padding: 50px 20px 26px;
+   text-align: center;
+
+}
+
+.step-box__image {
+   img {
+      width: 160px;
+      height: auto;
+
+      @include mq(pc) {
+         // width: 300px;
+         width: 200px;
+         // height: 340px;
+         height: auto; // アスペクト比を保持/この形が自然
+
+      }
+
+   }
+
+}
+
+.step-box__text {
+   font-weight: 700;
+   letter-spacing: 0.48px;
+   margin-top: 10px;
+}
+
+.merit {
+   padding-top: 60px;
+   padding-bottom: 60px;
+
+   @include mq(pc) {
+      padding-top: 100px;
+      // 微調整
+      padding-bottom: 98px;
+
+   }
+
+
+}
+
+.merit__inner {}
+
+.merit__title {}
+
+.heading {}
+
+.heading__en {}
+
+.heading__ja {}
+
+.merit__boxes {
+   margin-top: 30px;
+   display: flex;
+   flex-direction: column;
+   gap: 30px;
+
+   @include mq(pc) {
+      margin-top: 60px;
+      gap: 40px;
+   }
+
+}
+
+.merit__box {}
+
+.merit-box {
+   border-radius: 20px;
+   background: #FFF;
+   padding: 10px 20px 24px;
+
+   @include mq(pc) {
+      padding: 20px 18px;
+      // 横幅20px追記
+      display: flex;
+      align-items: center;
+      flex-direction: row-reverse;
+      gap: 50px;
+
+   }
+
+   &.is-reverse {
+      @include mq(pc) {
+         flex-direction: row;
+         // 2列目だけ画像と文章入れ替え;
+
+      }
+   }
+
+}
+
+// 追記responsiveで形が崩れるため
+.merit-box__content {
+   @include mq(pc) {
+      display: flex;
+      align-items: center;
+      flex-direction: row-reverse;
+      gap: 50px;
+      // 下記３段920pxを最大にして左右中央に揃える。それ以上広がらないように
+      max-width: 920px;
+      margin-left: auto;
+      margin-right: auto;
+   }
+
+   .is-reverse & {
+      @include mq(pc) {
+         flex-direction: row;
+      }
+   }
+
+
+}
+
+.merit-box__image {
+   text-align: center;
+
+   @include mq(pc) {
+      width: calc(350/920 * 100%);
+      // 350pxの画像の幅を920pxの親要素の％で大きさが変わる
+
+   }
+
+   img {
+      width: 200px;
+
+      @include mq(pc) {
+         width: 350px;
+      }
+
+   }
+
+}
+
+.merit-box__body {
+   margin-top: 18px;
+
+   @include mq(pc) {
+      margin-top: 0;
+      width: calc(520/920 * 100%);
+      // 520pxの画像の幅を920pxの親要素の％で大きさが変わる
+
+   }
+}
+
+.merit-box__head {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   // gap: 8px;に変更
+
+   @include mq(pc) {
+      gap: 28px;
+   }
+
+}
+
+.merit-box__number {
+   color: #FABE00;
+   font-family: $font-family-en;
+   font-size: 70px;
+   font-weight: 600;
+   line-height: 1;
+   // line-height: 100%から1に変更
+
+   @include mq(pc) {
+      font-size: 110px;
+
+   }
+}
+
+
+.merit-box__title {
+   font-family: $font-family-en;
+   font-weight: 700;
+   letter-spacing: 1.6px;
+   // line-height:1.4
+   line-height: 170%;
+
+   @include mq(pc) {
+      font-size: 20px;
+      letter-spacing: 2px;
+   }
+
+}
+
+.merit-box__text {
+   margin-top: 10px;
+   font-size: 14px;
+   line-height: 200%;
+   /* 28px */
+
+   @include mq(pc) {
+      font: 15px;
+      margin-top: 16px;
+   }
+
+}
+
+// <!-- call to action -->
+
+.cta {
+   text-align: center;
+
+   background: $color-gradation;
+   padding-top: 50px;
+   padding-bottom: 50px;
+
+   @include mq(pc) {
+      padding-top: 60px;
+      padding-bottom: 60px;
+   }
+
+
+}
+
+.cta__inner {}
+
+
+.cta__text {
+   font-size: 16px;
+   font-weight: 700;
+   line-height: 200%;
+   /* 32px */
+   letter-spacing: 0.48px;
+
+   @include mq(pc) {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 200%;
+      /* 36px */
+      letter-spacing: 0.54px;
+
+   }
+
+}
+
+// 書き換えでコメントアウト
+// .cta__text-inline-block {
+//    display: inline-block;
+//    // 親の要素を継承・（font-weight: 700;）
+//    font-weight: inherit;
+// }
+
+
+.hidden-pc {}
+
+.cta__button {
+   margin-top: 16px;
+
+}
+
+
+
+
+.compare {
+   padding-top: 60px;
+   padding-bottom: 60px;
+   background: #FFF;
+
+   @include mq(pc) {
+      padding-top: 100px;
+      padding-bottom: 100px;
+   }
+
+}
+
+.compare__inner {}
+
+.inner {}
+
+.compare__title {
+   font-size: 20px;
+   font-weight: 700;
+   line-height: 100%;
+   /* 20px */
+   text-align: center;
+
+   @include mq(pc) {
+      font-style: 24px;
+   }
+
+
+}
+
+.compare__content {
+   margin-top: 42px;
+   overflow-x: auto;
+   // 画面幅が狭くなった時にtableだけ （＋setでtable-layout: fixed;）xは横にスクロールバー
+
+
+   @include mq(pc) {
+      margin-top: 60px;
+      padding-bottom: 0;
+   }
+}
+
+
+.compare__table {
+   width: 620px;
+   table-layout: fixed;
+   // 1列めwidth: 130px;2列目 width: 90px;に指定して残りの2列を均等にfixedする意味
+
+   border-collapse: collapse;
+   // 線が1つにまとまる・table左右中央に揃える
+   margin-left: auto;
+   margin-right: auto;
+
+   @include mq(pc) {
+      width: 1000px;
+      // margin-left: auto;
+      // margin-right: auto;
+      //上記 spサイズから当てる
+   }
+
+   // table head,table data　横1列
+   th,
+   td {
+      // border: 1px solid #000;
+      // 1列目と2列目の幅を固定それ以外の列は均等配列
+      text-align: center;
+      font-weight: 700;
+      height: 60px;
+      vertical-align: middle;
+
+      // 上下中央揃え
+      @include mq(pc) {
+         height: 100px;
+      }
+
+      &:nth-child(1) {
+         width: 130px;
+
+         @include mq(pc) {
+            width: 250px;
+         }
+      }
+
+      &:nth-child(2) {
+         width: 90px;
+         background: #FFF9E5;
+         font-style: 16px;
+         letter-spacing: 0.48px;
+
+         @include mq(pc) {
+            width: 250px;
+            font-size: 25px;
+            letter-spacing: 0.75px;
+         }
+
+         img {
+            width: 70px;
+
+            @include mq(pc) {
+
+               width: 123px;
+            }
+         }
+      }
+   }
+
+   th {
+      letter-spacing: 0.48px;
+
+      @include mq(pc) {
+         font-size: 20px;
+         letter-spacing: 0.6px;
+      }
+
+   }
+
+   td {
+      font-style: 14px;
+      letter-spacing: 0.42px;
+
+      @include mq(pc) {
+         font-size: 16px;
+         letter-spacing: 0.48px;
+      }
+   }
+
+   thead {
+      th {
+         letter-spacing: 1.6px;
+
+         @include mq(pc) {
+            letter-spacing: 2px;
+         }
+
+      }
+   }
+
+   tbody {
+      tr {
+         border-bottom: 1.5px solid #000;
+
+         @include mq(pc) {
+            border-top-width: 3px;
+            // border 1.5*2
+         }
+      }
+
+      // 追記
+      th,
+      td {
+         height: calc(60px - 1.5px);
+         // 元々の高さから罫線の分をマイナス
+
+         @include mq(pc) {
+            height: 100px;
+         }
+      }
+
+   }
+
+}
+
+// SCSSの.compare__attentionの直前に追加
+
+.compare__scrollbar {
+   width: 345px;
+   height: 6px;
+   background: #D9D9D9;
+   border-radius: 3px;
+   margin: 20px auto 8px;
+   position: relative;
+
+   @include mq(pc) {
+      display: none;
+   }
+}
+
+.compare__scrollbar-thumb {
+   width: 60px;
+   height: 6px;
+   background: #999;
+   border-radius: 3px;
+   position: absolute;
+   top: 0;
+   left: 0;
+   cursor: grab;
+   transition: left 0.3s ease;
+
+   &:hover {
+      background: #666;
+   }
+
+   &:active {
+      cursor: grabbing;
+   }
+
+
+
+}
+
+.compare__attention {
+   margin-top: 11px;
+   color: #686868;
+   font-size: 14px;
+   font-weight: 700;
+   line-height: 100%;
+   text-align: center;
+
+   @include mq(pc) {
+      display: none;
+   }
+
+}
+
+
+
+// q & a section
+
+.qa {
+   padding-top: 60px;
+   padding-bottom: 60px;
+
+   @include mq(pc) {
+      padding-top: 100px;
+      padding-bottom: 100px;
+      //  margin: 0 auto; // 中央寄せで追加
+   }
+
+
+}
+
+.qa__inner {
+   @include mq(pc) {
+      padding-left: 30px;
+      padding-right: 30px;
+      max-width: calc(800px + 30px * 2);
+      margin: 0 auto !important; // 中央寄せで追加
+   }
+}
+
+.qa__title {}
+
+.heading {}
+
+.heading__en {}
+
+.heading__ja {}
+
+.qa__boxes {
+   padding-top: 52px;
+   display: flex;
+   flex-direction: column;
+   gap: 42px;
+
+   // .boxes を縦並びに上下42px開けて
+   @include mq(pc) {
+      margin-top: 74px;
+   }
+
+
+}
+
+.qa-box {
+   border-radius: 10px;
+   border: 3px solid #111;
+   background: #FFF;
+
+   &.is-open {
+      .qa-box__head {
+         &::after {
+            transform: rotate(0deg);
+
+         }
+
+
+      }
+
+      // Answerを開いている状態
+      // jqueryでうご書くのでhtmlにクラス付けたので削除
+      // .qa-box__body {
+      //    display: block;
+      // }
+   }
+
+}
+
+// qa-box__body が閉じているときはdisplay: none;
+// is-openの時はdisplay: block;
+.qa-box__body {
+   // 微調整 padding: 10px 17px 22px 15px;
+   padding: calc(10px + 3px) calc(17px - 3px) calc(20px - 3px) calc(15px - 3px);
+   display: none;
+
+   @include mq(pc) {
+      //微調整 padding: 0 36px 20px 20px;
+      padding: 3px calc(36px - 3px) calc(20px - 3px) calc(20px - 3px);
+   }
+
+}
+
+
+
+.qa-box__head {
+   // padding:calc(32px -3px)  calc(40px -3px) calc(20px - 3px) calc(15px - 3px);
+   padding: 32px 40px 20px 15px;
+   // headが起点
+   position: relative;
+   display: block;
+   width: 100%;
+
+   @include mq(pc) {
+      //微調整 padding: 32px 80px 20px 20px;
+      padding: calc(32px - 3px) calc(80px - 3px) calc(20px - 3px) calc(20px - 3px);
+   }
+
+
+   &::after {
+      content: "";
+      position: absolute;
+      // 動かす方なので：absolute.headを起点に50%
+      top: 50%;
+      right: 16px;
+      width: 9.26px;
+      height: 6.834px;
+      background: url(../img/qa-arrow.png)no-repeat center center/contain;
+      // contain:画像の比率を保ったまま
+      transform: rotate(180deg);
+
+      // 180度回転させ下向き
+      @include mq(pc) {
+         right: 22px;
+         // 下記微調整
+         margin-top: 2px;
+      }
+   }
+
+
+}
+
+.qa-box__head-icon {
+   font-family: $font-family-en;
+   // display: block;
+   display: grid;
+   place-items: center;
+   // 上2行上下左右中央位置
+   font-size: 22px;
+   font-weight: 700;
+   line-height: 100%;
+   /* 22px */
+   // letter-spacing: 2.2px;
+   width: 44px;
+   height: 44px;
+   border-radius: 22px;
+   border: 3px solid #111;
+   background: #F5810E;
+   // iconを浮かせるので動かす方をposition: absolute;
+   position: absolute;
+   // height: 44px;の半分上top:-22px;を上にずらす。left: 15px;の位置に配置
+   top: -22px;
+   left: 15px;
+
+   @include mq(pc) {
+      left: 17px;
+   }
+
+}
+
+.qa-box__head-text {
+   text-align: left;
+   display: block;
+   font-size: 14px;
+   font-weight: 700;
+   line-height: 170%;
+   /* 23.8px */
+   letter-spacing: 1.12px;
+
+   @include mq(pc) {
+      font-size: 16px;
+      line-height: 27px;
+      /* 168.75% */
+      letter-spacing: 1.28px;
+
+   }
+
+
+}
+
+.qa-box__body {
+   padding: calc(10px + 3px) calc(17px - 3px) calc(20px - 3px) calc(15px - 3px);
+   display: none;
+
+   @include mq(pc) {
+      padding: 0 36px 20px 20px;
+
+   }
+
+   //   @include mq(pc) {
+   //     padding: 3px calc(36px - 3px) calc(20px - 3px) calc(20px - 3px);
+   //   }
+}
+
+//  微調整  padding: 10px 17px 20px 15px;
+
+
+.qa-box__a {
+   display: flex;
+   gap: 8px;
+   //  padding: 10px 17px 22px 15px;
+
+   @include mq(pc) {
+      gap: 10px;
+   }
+
+}
+
+.qa-box__a-text {
+   display: block;
+   font-size: 14px;
+   font-weight: 700;
+   letter-spacing: 1.12px;
+   flex-grow: 1;
+   // 余っている要素をどこまでも広げる
+   padding-top: 12px;
+
+   @include mq(pc) {
+      font-size: 16px;
+      line-height: 27px;
+      /* 168.75% */
+      letter-spacing: 1.28px;
+      padding-top: 7px;
+   }
+
+}
+
+.qa-box__a-icon {
+   font-family: $font-family-en;
+   display: grid;
+   place-items: center;
+   // 上2行上下左右中央位置
+   font-size: 22px;
+   font-weight: 700;
+   line-height: 100%;
+   /* 22px */
+   // letter-spacing: 2.2px;
+   width: 44px;
+   height: 44px;
+   border-radius: 22px;
+   border: 3px solid #111;
+   background: #FABE00;
+   flex-shrink: 0;
+   // 縮めないで！！
+}
+
+
+// .gallery section
+
+
+.gallery {
+   width: 100%;
+
+   padding-top: 60px;
+   padding-bottom: 60px;
+
+   @include mq(pc) {
+      // width: 100%;
+      padding-top: 100px;
+      padding-bottom: 100px;
+   }
+
+}
+
+.gallery__inner {
+
+
+   @include mq(pc) {
+      width: 100%;
+      padding-left: 30px;
+      padding-right: 30px;
+      max-width: calc(800px + 30px * 2);
+      // 入力の際半角にキオつけること。margin: 0 auto;追記
+      margin: 0 auto;
+      //  background-color: red; // デバッグ用（後で削除）
+   }
+}
+
+
+
+.gallery__slider {
+   margin-top: 30px;
+
+   @include mq(pc) {
+      margin: top 60px;
+   }
+}
+
+.swiper {}
+
+.gallery__swiper {
+   // pagination:10px +16px.swiperを下に配置
+   padding-bottom: 26px;
+   padding-right: 5px;
+   padding-left: 5px;
+   margin-right: -5px;
+   margin-left: -5px;
+
+   //  @include mq(pc) {
+   //    padding-right: 70px;
+   //    padding-left: 70px;
+   //  }
+   // 微調整下記
+   @include mq(pc) {
+      padding-right: 80px;
+      padding-left: 80px;
+      margin-right: 0;
+      margin-left: 0;
+   }
+
+}
+
+.swiper-wrapper {}
+
+.swiper-slide {}
+
+.gallery__slide {}
+
+.gallery-card {
+   border-radius: 20px;
+   border: 3px solid #111;
+   background: #FFF;
+   box-shadow: 0 9px 30px 0 #F4F4F4;
+   // padding: 15px 15px 12px 15px;
+   // 下記微調整
+   padding: calc(15px - 3px) calc(15px - 3px) calc(12px - 3px) calc(15px - 3px);
+
+   @include mq(pc) {
+      border-radius: 30px;
+      // padding: 20px 20px 18px 20px;
+      // 下記微調整
+      padding: calc(20px - 3px) calc(20px - 3px) calc(18px - 3px) calc(20px - 3px);
+   }
+}
+
+.gallery-card__image {
+   text-align: center;
+
+   img {
+      border-radius: 10px;
+
+      @include mq(pc) {
+         border-radius: 20px;
+      }
+   }
+
+}
+
+.gallery-card__text {
+   margin-top: 11px;
+   text-align: center;
+   font-size: 14px;
+
+   @include mq(pc) {
+      font-size: 16px;
+      margin-top: 18px;
+   }
+
+
+}
+
+.gallery__pagination {
+   display: flex;
+   justify-content: center;
+   gap: 12px;
+   bottom: 0 !important;
+
+   .swiper-pagination-bullet {
+      width: 10px;
+      height: 10px;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      background: #BCBCBC;
+      opacity: 1;
+
+
+      // activeになっているところは#FABE00;
+      &.swiper-pagination-bullet-active {
+         background: #FABE00;
+
+      }
+
+   }
+}
+
+
+.gallery__prev,
+.gallery__next {
+   width: 40px;
+   height: 40px;
+   margin-top: -40px;
+
+   @include mq(pc) {
+      width: 50px;
+      height: 50px;
+      // 微調整
+      margin-top: -60px;
+   }
+
+
+   &::after {
+      display: none;
+
+   }
+}
+
+.gallery__prev {
+   // 画像に対して少しはみ出るように
+   left: 0;
+   background: url(../img/prev-icon.png) no-repeat center center / contain;
+}
+
+.gallery__next {
+   right: 0;
+   background: url(../img/next-icon.png) no-repeat center center / contain;
+
+}
+
+
+
+.swiper-button-next {}
+
+
+
+
+
+
+
+
+
+
+
+// contact section・spまで0815　10：20
+// breakpoint:768px
+
+
+.contact {
+   padding-top: 60px;
+   padding-bottom: 60px;
+   background: url(../img/section-bg.jpg) repeat top left / 529px auto;
+
+   @include mq(pc) {
+      padding-top: 100px;
+      padding-bottom: 100px;
+   }
+}
+
+.contact__inner {}
+
+.contact__box {
+   border-radius: 30px;
+   background: #FFF;
+   padding: 60px 20px;
+
+   @include mq(pc) {
+      padding-left: 30px;
+      padding-right: 30px;
+
+   }
+}
+
+.contact__title {}
+
+
+.contact__form {
+   margin-top: 30px;
+
+   //カンプ：form-box に相当する部分width:612pxより小さくならないで
+   @include mq(pc) {
+      margin-top: 50px;
+      max-width: 612px;
+      margin-left: auto;
+      margin-right: auto;
+   }
+}
+
+// 大枠の塊：flexして縦方向に30px空ける
+.contact__fields {
+   display: flex;
+   flex-direction: column;
+   gap: 30px;
+
+}
+
+.contact__field {}
+
+.contact__privacy {
+   margin-top: 29px;
+   text-align: center;
+}
+
+.contact__button {
+   margin-top: 29px;
+   text-align: center;
+
+   @include mq(pc) {
+      margin-top: 38px;
+   }
+}
+
+.form-field {
+   @include mq(pc) {
+      display: flex;
+      gap: 32px;
+   }
+}
+
+
+
+.form-field__head {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+
+   @include mq(pc) {
+      width: calc(212px - 32px);
+      flex-shrink: 0;
+      justify-content: flex-end;
+      // ここポイント⇧row:横方向なので右端によせる
+   }
+
+}
+
+.form-field__label {
+   font-weight: 700;
+   // 行間の微調整・カンプ参照：（19/16)かも？
+   line-height: calc(23 / 16); // 23px
+
+}
+
+.form-field__tag {
+   display: inline-block;
+   border-radius: 2px;
+   background: #EE8013;
+   padding: 6px 8px 5px 8px;
+   color: #FFF;
+   font-size: 11px;
+   font-weight: 700;
+   line-height: 100%;
+   /* 11px */
+   letter-spacing: 1.98px;
+
+   &.is-option {
+
+      border-radius: 2px;
+      background-color: #43B549;
+   }
+
+}
+
+.form-field__item {
+   margin-top: 15px;
+   // 余っているスペースを、この要素に等しく広げる
+   flex-grow: 1;
+
+   @include mq(pc) {
+      margin-top: 0;
+   }
+
+   // [type="text"],
+   // [type="email"] {
+
+   //    width: 100%;
+   //    border-radius: 5px;
+   //    border: 3px solid #111;
+   //    background: #FFF;
+   //    padding: 15px 16px 14px;
+   // }
+   // select {
+   //    // 下向き標準アイコン一度消す
+   //   appearance: none;
+   //    width: 100%;
+   //    border-radius: 5px;
+   //    border: 3px solid #111;
+   //    background: #FFF;
+   //    font-weight: 700;
+   //    padding: 15px 46px 14px 16px;
+   //    // select要素は擬似要素不可につき背景画像として扱う
+   //    background: url(../img/select-arrow.png) no-repeat center right 24px / 9.451px 6.969px;
+   //    // 下向き三角アイコンは実際のデザインカンプをもとに画像として取り込み上下中央　右から24px / アイコンのwidth heightで位置調整
+
+   // }
+
+   //    textarea{
+   //       border-radius: 5px;
+   // border: 3px solid #111;
+   // background: #FFF;
+   // width: 100%;
+   // height: 180px;
+   // padding: 16px;
+   //    }
+
+}
+
+.form-select {
+   // 下向き標準アイコン一度消す
+   appearance: none;
+   width: 100%;
+   border-radius: 5px;
+   border: 3px solid #111;
+   background: #FFF;
+   font-weight: 700;
+   padding: 15px 46px 14px 16px;
+   // select要素は擬似要素不可につき背景画像として扱う
+   background: url(../img/select-arrow.png) no-repeat center right 24px / 9.451px 6.969px;
+
+   // 下向き三角アイコンは実際のデザインカンプをもとに画像として取り込み上下中央　右から24px / アイコンのwidth heightで位置調整
+   &:hover,
+   &:focus {
+      border-color: #fabe00;
+      outline: none;
+   }
+
+}
+
+.form-textarea {
+   border-radius: 5px;
+   border: 3px solid #111;
+   background: #FFF;
+   width: 100%;
+   height: 180px;
+   padding: calc(16px - 3px);
+   transition: border-color 0.3s;
+
+   &:hover,
+   &:focus {
+      border-color: #fabe00;
+      outline: none;
+   }
+}
+
+.form-text {
+   width: 100%;
+   border-radius: 5px;
+   border: 3px solid #111;
+   background: #FFF;
+   padding: 15px 16px 14px;
+   padding: calc(15px - 3px) calc(16px - 3px) calc(14px - 3px);
+   transition: border-color 0.3s;
+
+   // &:focus した時
+   &:hover,
+   &:focus {
+      border-color: #fabe00;
+      // hoverが当たってるので、outlineを消す
+      outline: none;
+   }
+
+}
+
+.form-radio {
+   // 微調整・(19/16)かも
+   line-height: calc(23 / 16);
+
+   &:hover {
+      .form-radio__text {
+         &::before {
+            border-color: #fabe00;
+         }
+      }
+   }
+}
+
+.form-radio__input {
+   // 一度ボタンを消す
+   width: 1px;
+   height: 1px;
+   position: absolute;
+   clip: rect(0, 0, 0, 0);
+   overflow: hidden;
+
+   // 内円は最初opacity: 0;でcheckedされるとopacity: 1;（表出される）
+   &:checked {
+      +.form-radio__text {
+         &::after {
+            opacity: 1;
+
+         }
+      }
+   }
+
+   &:focus {
+      +.form-radio__text {
+         &::before {
+            border-color: #FABE00;
+         }
+      }
+
+   }
+}
+
+.form-radio__text {
+   // textを起点に擬似要素で円ボタンを作る
+
+   font-weight: 700;
+   padding-left: 28px;
+   position: relative;
+
+   // beforeが外円、afterが丸中チェック
+   &::before,
+   &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      // top: 50%; → 親要素（テキスト）の高さの50%の位置
+      transform: translateY(-50%);
+      // 上下中央真ん中/テキストの高さに関係なく常に垂直中央に配置されるようになります。
+      border-radius: 50%;
+   }
+
+   &::before {
+      width: 24px;
+      height: 24px;
+      border: 3px solid #111;
+      left: 0;
+      transition: border-color 0.3s;
+
+   }
+
+   &::after {
+      width: 10px;
+      height: 10px;
+      background: #F5810E;
+      left: 7px;
+      opacity: 0;
+
+   }
+
+}
+
+
+
+// [type="radio"] {
+//    // 一度ボタンを消す
+//    width: 1px;
+//    height: 1px;
+//    position: absolute;
+//    clip: rect(0, 0, 0, 0);
+//    overflow: hidden;
+
+//    // 内円は最初opacity: 0;でcheckedされるとopacity: 1;（表出される）
+//    &:checked {
+//       +.form-field__radio-text {
+//          &:after {
+//             opacity: 1;
+
+//          }
+//       }
+//    }
+
+// select {
+//    // width: 100%;にならない
+// .form-field__item のなかに入れたら修正できた
+//    width: 100%;
+//    border-radius: 5px;
+//    border: 3px solid #111;
+//    background: #FFF;
+//    font-weight: 700;
+//    padding: 15px 46px 14px 16px;
+
+// }
+
+
+.form-field__radios {
+   display: flex;
+   flex-direction: column;
+   gap: 16px;
+
+   @include mq(pc) {
+      flex-direction: row;
+      gap: 30px;
+   }
+
+}
+
+.form-field__radio {}
+
+// textを起点に擬似要素で円ボタンを作る
+// .form-field__radio-text {
+//    font-weight: 700;
+//    padding-left: 28px;
+//    position: relative;
+
+//    // beforeが外円、afterが丸中チェック
+//    &::before,
+//    &::after {
+//       content: "";
+//       position: absolute;
+//       top: 50%;
+//       // top: 50%; → 親要素（テキスト）の高さの50%の位置
+//       transform: translateY(-50%);
+//       // 上下中央真ん中/テキストの高さに関係なく常に垂直中央に配置されるようになります。
+//       border-radius: 50%;
+//    }
+
+//    &::before {
+//       width: 24px;
+//       height: 24px;
+//       border: 3px solid #111;
+//       left: 0;
+
+//    }
+
+//    &::after {
+//       width: 10px;
+//       height: 10px;
+//       background: #F5810E;
+//       left: 7px;
+//       opacity: 0;
+
+//    }
+
+// }
+
+.form-checkbox {
+   &:hover {
+      .form-checkbox__text {
+         &::before {
+            border-color: #fabe00;
+         }
+      }
+   }
+}
+
+.form-checkbox__input {
+   // 一度ボタンを消す
+   width: 1px;
+   height: 1px;
+   position: absolute;
+   clip: rect(0, 0, 0, 0);
+   overflow: hidden;
+
+   &:checked {
+      +.form-checkbox__text {
+         &::after {
+            opacity: 1;
+
+         }
+      }
+   }
+
+   &:focus {
+      +.form-checkbox__text {
+         &::before {
+            border-color: #fabe00;
+         }
+      }
+   }
+
+}
+
+
+.form-checkbox__text {
+   position: relative;
+   padding-left: 30px;
+   // box+padding:10px
+   font-size: 14px;
+   font-weight: 700;
+
+
+
+   // beforeが外円、afterが丸中チェック
+   &::before,
+   &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      // top: 50%; → 親要素（テキスト）の高さの50%の位置
+      transform: translateY(-50%);
+
+   }
+
+   // figma:閲覧　アイコンを自動検出のcheckを外してseparate
+   &::before {
+      width: 20px;
+      height: 20px;
+      border-radius: 1px;
+      border: 1px solid #111;
+
+      // ずれの微調整
+      @include mq(pc) {
+         margin-top: 2px;
+      }
+
+   }
+
+   &::after {
+      width: 23px;
+      height: 17.53px;
+      left: -1px;
+      margin-top: -1.2px;
+
+      background: url(../img/check_icon.png) no-repeat center center / contain;
+      opacity: 0;
+
+      // ずれの微調整
+      @include mq(pc) {
+         margin-top: 0.8px;
+      }
+   }
+
+   a {
+      text-decoration-line: underline;
+      font-weight: 700;
+      transition: color 0.3s;
+
+      &:hover {
+         color: #f5810e;
+      }
+   }
+
+   //     cursor: pointer;
+   //  -webkit-tap-highlight-color: transparent; 
+}
+
+
+.footer {
+   background: #111;
+   padding-top: 8px;
+   padding-bottom: 12px;
+   text-align: center;
+
+}
+
+.footer__inner {}
+
+.inner {}
+
+.footer__copyright {
+   color: #F5F5F5;
+   font-size: 12px;
+   line-height: 100%;
+   /* 12px */
+   letter-spacing: 0.96px;
+
+}
+
+// topに戻るボタン
+
+.pagetop {
+   position: fixed;
+   right: 10px;
+   bottom: 10px;
+   // width:（calc(50 / 375 * 100%);
+   width: min(calc(50 / 375 * 100%), 50px);
+
+   // 最大サイズ50pxまではcalc(50 / 375 * 100%)比率で大きさ変わる、50px以上は大きくならない
+
+   @include mq(pc) {
+      right: 16px;
+      bottom: 30px;
+      width: 76px;
+   }
+
+   img {
+      width: 100%;
+      height: auto;
+      display: block;
+      // 上記３段親要素に追従して自然に縮小・拡大/場合によってはコメントアウト可能
+      // width: 50px;
+      // height: 61px;
+
+      // @include mq(pc) {
+      //    width: 76px;
+      //    height: 93px;
+      // }
+
+
+   }
+}
+
+
+// dialog class -modal-
+
+.about-modal {
+   position: fixed;
+   inset: 0;
+   margin: auto;
+   // 上下左右中央に浮かせる
+   max-width: calc(100% - 15px * 2);
+   max-height: calc(100% - 20px * 2);
+   // 上下20px開ける
+   overflow: auto;
+   padding: 16px 15px 64px;
+   border-radius: 20px;
+   background: #FFF;
+   border: none;
+   z-index: 60;
+
+    
+   
+   @include mq(pc){
+      width: 1140px;
+      padding: 49px 70px 75px;
+      
+   }
+   // 擬似要素　背景を半透明の黒色
+   &::backdrop {
+      opacity: 0.2;
+      background: #000;
+   }
+   
+}
+
+
+
+.about-modal__head {
+   display: flex;
+   justify-content: flex-end;
+   // 右端に寄せる
+   position: sticky;
+   top: 0;
+   // 動かないで上に張り付く
+}
+
+.about-modal__close-icon {
+   img {
+      width: 37px;
+   }
+
+}
+
+.about-modal__body {
+   margin-top: 12px;
+
+    @include mq(pc) {
+    margin-top: 43px;
+  }
+
+   p {
+      font-size: 14px;
+
+      @include mq(pc) {
+      font-size: 16px;
+    }
+
+
+      &:nth-child(n + 2) {
+         margin-top: 20px;
+      }
+
+   }
+
+
+}
+
+.about-modal__close-button {
+   margin-top: 30px;
+   text-align: center;
+}
+
+.button {}
